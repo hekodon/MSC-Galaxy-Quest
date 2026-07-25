@@ -1,37 +1,65 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MSC Galaxy Quest</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MSC Tempe Galaxy Quest</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+  <div class="scene" id="scene">
+    <div class="stars stars--deep"></div>
+    <div class="stars stars--mid"></div>
+    <div class="stars stars--near"></div>
+    <div class="nebula nebula--left"></div>
+    <div class="nebula nebula--right"></div>
+    <div class="planet planet--one"></div>
+    <div class="planet planet--two"></div>
+    <div class="shooting-star shooting-star--one"></div>
+    <div class="shooting-star shooting-star--two"></div>
+    <div class="shooting-star shooting-star--three"></div>
+  </div>
 
-    <div class="space-background">
-       <div class="stars"></div>
-<div class="stars two"></div>
-<div class="stars three"></div>
+  <main class="app-shell">
+    <section class="hero-screen" id="heroScreen">
+      <div class="hero-header">
+        <span class="hero-label">MISSION BRIEFING</span>
+        <h1 class="hero-title">MSC TEMPE GALAXY QUEST</h1>
+      </div>
 
-        <div class="content">
-
-            <h1>MSC GALAXY QUEST</h1>
-            <h2>Activity Week Mission</h2>
-
-            <button id="launchButton">
-                🚀 BEGIN MISSION 🚀
-            </button>
-
-            <p id="status">
-                Prepare for launch...
-            </p>
-
+      <div class="launch-stage">
+        <div id="launchButton" class="launch-panel" role="button" tabindex="0" aria-label="Begin mission launch">
+          <div class="launch-panel-inner">
+            <div class="launch-panel-top">
+              <span class="launch-chip"></span>
+              <span class="launch-chip"></span>
+              <span class="launch-chip launch-chip--accent"></span>
+            </div>
+            <div class="launch-panel-display">
+              <span class="launch-display-title">BEGIN MISSION</span>
+            </div>
+            <div class="launch-panel-footer">
+              <span class="launch-status">READY TO DEPLOY</span>
+              <span class="launch-tag">Brought to you by Import Docs</span>
+            </div>
+          </div>
+          <div class="launch-panel-glow"></div>
         </div>
+      </div>
+
+      <div class="status-panel" id="statusPanel">SYSTEM READY</div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop hidden" id="statusModal">
+    <div class="modal-window">
+      <button class="modal-close" id="modalClose" aria-label="Close status notification">×</button>
+      <span class="modal-tag">STATUS UPDATE</span>
+      <h2>CONSTRUCTION UNDERWAY</h2>
     </div>
+  </div>
 
-
-<script src="script.js"></script>
-
+  <div class="warp-overlay hidden" id="warpOverlay"></div>
+  <script src="script.js"></script>
 </body>
 </html>
