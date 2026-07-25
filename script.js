@@ -3,7 +3,7 @@ const statusPanel = document.getElementById('statusPanel');
 const warpOverlay = document.getElementById('warpOverlay');
 const statusModal = document.getElementById('statusModal');
 const modalClose = document.getElementById('modalClose');
-const body = document.body;
+const scene = document.getElementById('scene');
 
 const launchSteps = [
   'Power systems initializing...',
@@ -30,7 +30,7 @@ function closeModal() {
   setTimeout(() => {
     statusModal.classList.add('hidden');
   }, 280);
-  body.classList.remove('warping');
+  scene.classList.remove('warping');
   launchButton.classList.remove('active', 'warp');
   launchButton.removeAttribute('aria-disabled');
   warpOverlay.classList.remove('active');
@@ -41,13 +41,11 @@ function closeModal() {
 
 function startWarpSequence() {
   launchButton.classList.add('warp');
-  body.classList.add('warping');
+  scene.classList.add('warping');
   warpOverlay.classList.remove('hidden');
   warpOverlay.classList.add('active');
   setStatus('WARP SPEED ENGAGED...');
-  setTimeout(() => {
-    openModal();
-  }, 1200);
+  setTimeout(() => openModal(), 1200);
 }
 
 function launchStep() {
@@ -57,7 +55,6 @@ function launchStep() {
     setTimeout(launchStep, 700);
     return;
   }
-
   startWarpSequence();
 }
 
@@ -68,7 +65,7 @@ function beginLaunch() {
   launchButton.setAttribute('aria-disabled', 'true');
   setStatus('LAUNCH SEQUENCE INITIATED...');
   currentStep = 0;
-  setTimeout(launchStep, 450);
+  setTimeout(() => launchStep(), 450);
 }
 
 launchButton.addEventListener('click', beginLaunch);
@@ -80,7 +77,6 @@ launchButton.addEventListener('keydown', (event) => {
 });
 
 modalClose.addEventListener('click', closeModal);
-
 statusModal.addEventListener('click', (event) => {
   if (event.target === statusModal) {
     closeModal();

@@ -6,10 +6,9 @@
   --bg-deep: #040713;
   --bg-mid: #05111f;
   --text: #e9f4ff;
-  --panel: rgba(8, 16, 32, 0.9);
+  --panel: rgba(8, 16, 32, 0.92);
   --panel-border: rgba(72, 190, 255, 0.16);
   --glow: #5fd4ff;
-  --glow-strong: #77e3ff;
   --accent: #3e98ff;
 }
 
@@ -38,7 +37,6 @@ button {
   overflow: hidden;
   z-index: 0;
   background: radial-gradient(circle at top, #081828 0%, #02070e 38%, #000 100%);
-  transition: transform 1.2s ease-out;
 }
 
 .stars {
@@ -47,7 +45,6 @@ button {
   background-repeat: repeat;
   opacity: 0.88;
   pointer-events: none;
-  transition: transform 0.95s ease-in, filter 0.95s ease-in, background-size 0.95s ease-in;
 }
 
 .stars--deep {
@@ -70,19 +67,19 @@ button {
   animation: starMotion 110s linear infinite;
 }
 
-.scene.warping .stars {
-  transform: scale(1.22, 1.08);
-  filter: blur(1.4px) brightness(1.3);
-}
-
-.scene.warping .stars--deep { background-size: 64px 300px; }
-.scene.warping .stars--mid { background-size: 116px 360px; }
-.scene.warping .stars--near { background-size: 190px 520px; }
-
 @keyframes starMotion {
   from { transform: translate(0, 0); }
   to { transform: translate(-130px, 130px); }
 }
+
+.scene.warping .stars {
+  transform: scale(1.2, 0.92);
+  filter: blur(1.5px) brightness(1.2);
+}
+
+.scene.warping .stars--deep { background-size: 60px 360px; }
+.scene.warping .stars--mid { background-size: 100px 420px; }
+.scene.warping .stars--near { background-size: 170px 620px; }
 
 .nebula {
   position: absolute;
@@ -199,18 +196,11 @@ button {
   align-items: center;
   justify-content: center;
   padding: 24px;
-  transition: transform 1.2s ease-out;
 }
 
 .hero-screen {
   width: min(980px, 100%);
   padding: 24px;
-  transition: transform 1.2s ease-out, opacity 1.2s ease-out;
-}
-
-.hero-screen.warping {
-  transform: translateY(-18px) scale(1.02);
-  opacity: 0.96;
 }
 
 .hero-header {
